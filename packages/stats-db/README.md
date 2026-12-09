@@ -162,12 +162,21 @@ export DATABASE_URL=postgres://postgres:password@localhost:5432/stats_dev
 | `--delay` | `-d` | Delay between requests in milliseconds (default: 200) |
 | `--chunk-size` | `-s` | Number of days per chunk (default: 30) |
 | `--backfill` | `-b` | Force scan ALL active packages for gaps |
+| `--recheck-zeros` | | Ask npm again for every stored `0`, whatever its age (scans all active packages) |
 
 ### Understanding Fetch Modes
 
 **Normal mode** (default): Only processes packages where `last_fetched_date < TODAY`. For each one it fetches any missing days **plus the last 30 days**, up to yesterday (UTC).
 
 Why the last 30 days are always re-fetched: npm publishes a day's counts some time after the day ends and reports `0` until then, and it occasionally has outages that it backfills later. Re-fetching the trailing window corrects those days on the next run at no extra cost, since each run already requests the newest days in one call. A stored count is never overwritten with `0`.
+
+Stored zeros are re-checked too. On a day npm is partly down it answers `0` for some packages and real counts for others; the day looks published, so the `0` is stored, and npm fills in the real count later. Every run therefore asks again for zeros from the last 120 days that are out of line (the package's median over the week either side is 10 a day or more). In December 2026 a sweep of all stored zeros found 9,161 such days, worth 2.98 million downloads, going back to October 2025.
+
+**Recheck-zeros mode** (`--recheck-zeros`): asks npm again for every stored `0` of every active package, whatever its age. It is a slow deep clean (about 3,000 requests), worth running a few times a year:
+
+```sh
+pnpm npm:fetch:downloads -- --recheck-zeros --chunk-size 365 --concurrent 1 --delay 3000
+```
 
 **Backfill mode** (`--backfill`): Scans ALL active packages regardless of `last_fetched_date`. For each package, it:
 1. Retrieves all existing download dates from the database

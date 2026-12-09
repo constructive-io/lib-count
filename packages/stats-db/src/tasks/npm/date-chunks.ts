@@ -53,16 +53,29 @@ export function getDateChunks(
 // extra requests -- every run already fetches the newest days as one chunk.
 export const REFRESH_DAYS = 30;
 
+// A stored 0 is not always a real count. On a day npm is partly down it answers
+// 0 for some packages and real counts for others, so the day looks published and
+// the 0 is stored; npm fills the count in later, sometimes after the day has left
+// the refresh window. Out-of-line zeros this recent are asked for again on every
+// run (see getZeroDatesToRecheck in npm.queries.ts); `--recheck-zeros` asks again
+// for every stored zero, whatever its age.
+export const RECHECK_ZERO_DAYS = 120;
+
 // `unpublishedDates`: days npm has not published for any package (see
 // unpublished-days.ts). They have no row, but asking npm again cannot help until
 // it publishes them, so they are not requested on their own. Once npm publishes
 // one it drops out of this set and is fetched like any other missing day.
+//
+// `recheckDates`: days that have a row but should be asked for again (stored
+// zeros that may be stale). Each is fetched together with the days after it, up
+// to one chunk, so zeros scattered through a month cost one request, not one each.
 export function getMissingDateChunks(
   startDate: Date,
   endDate: Date,
   existingDates: Set<string>,
   chunkSize = DEFAULT_CHUNK_SIZE,
-  unpublishedDates: Set<string> = new Set()
+  unpublishedDates: Set<string> = new Set(),
+  recheckDates: Set<string> = new Set()
 ): DateRange[] {
   const chunks: DateRange[] = [];
   let currentStart: Date | null = null;
@@ -74,10 +87,23 @@ export function getMissingDateChunks(
   const refreshFrom = new Date(finalEndDate);
   refreshFrom.setUTCDate(refreshFrom.getUTCDate() - (REFRESH_DAYS - 1));
 
+  // Days covered by a recheck: each recheck day not yet covered opens a window
+  // of `chunkSize` days starting on it.
+  const recheck = new Set<string>();
+  for (const dateStr of [...recheckDates].sort()) {
+    if (recheck.has(dateStr)) continue;
+    const d = normalizeDate(new Date(`${dateStr}T00:00:00Z`));
+    for (let i = 0; i < chunkSize && d <= finalEndDate; i++) {
+      recheck.add(d.toISOString().split('T')[0]);
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+  }
+
   while (current <= finalEndDate) {
     const dateStr = current.toISOString().split('T')[0];
     const isMissing =
       (!existingDates.has(dateStr) && !unpublishedDates.has(dateStr)) ||
+      recheck.has(dateStr) ||
       current >= refreshFrom;
 
     if (isMissing) {

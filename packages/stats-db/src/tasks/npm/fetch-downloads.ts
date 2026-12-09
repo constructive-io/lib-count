@@ -11,9 +11,15 @@ import {
   getPackagesWithMissingDates,
   getExistingDownloadDates,
   deleteUnpublishedZeroRows,
+  getZeroDatesToRecheck,
 } from "./npm.queries";
 import { delay } from "../../utils";
-import { DateRange, normalizeDate, getMissingDateChunks } from "./date-chunks";
+import {
+  DateRange,
+  normalizeDate,
+  getMissingDateChunks,
+  RECHECK_ZERO_DAYS,
+} from "./date-chunks";
 import { UnpublishedDays, partitionDownloads } from "./unpublished-days";
 
 const npmClient = new NPMApiClient();
@@ -33,6 +39,8 @@ const INITIAL_RETRY_DELAY = 1000; // 1 second
 // Active configuration (set by run function)
 let CONCURRENT_TASKS = DEFAULT_CONCURRENT_TASKS;
 let RATE_LIMIT_DELAY = DEFAULT_RATE_LIMIT_DELAY;
+// --recheck-zeros: ask npm again for every stored zero, not only recent out-of-line ones
+let RECHECK_ALL_ZEROS = false;
 let CHUNK_SIZE = DEFAULT_CHUNK_SIZE;
 
 
@@ -163,10 +171,17 @@ async function processPackageDownloads(
     try {
       const today = new Date();
       let existingDates: Set<string>;
+      let recheckDates: Set<string>;
 
-      // Get existing download dates in a read-only transaction
+      // Get existing download dates in a read-only transaction, and the stored
+      // zeros to ask npm about again (a 0 from a day npm was partly down)
       await db.withTransaction(async (dbClient: PoolClient) => {
         existingDates = await getExistingDownloadDates(dbClient, packageName);
+        recheckDates = await getZeroDatesToRecheck(
+          dbClient,
+          packageName,
+          RECHECK_ALL_ZEROS ? null : RECHECK_ZERO_DAYS
+        );
       });
 
       // Days npm has not published are not requested on their own (they cannot
@@ -189,7 +204,8 @@ async function processPackageDownloads(
         today,
         existingDates!,
         CHUNK_SIZE,
-        unpublished
+        unpublished,
+        recheckDates!
       );
 
       if (dateChunks.length === 0) {
@@ -220,7 +236,8 @@ async function processPackageDownloads(
         `\n[${current}/${total}] Starting ${packageName}:\n` +
           `\tPeriod: ${creationDate.toISOString().split("T")[0]} to ${today.toISOString().split("T")[0]}\n` +
           `\tTotal Days: ${totalDays} (${existingDaysCount} existing, ${missingDaysCount} missing)\n` +
-          `\tChunks to fetch: ${dateChunks.length}`
+          `\tChunks to fetch: ${dateChunks.length}` +
+          (recheckDates!.size > 0 ? `\n\tStored zeros re-checked: ${recheckDates!.size}` : "")
       );
 
       // Process each chunk individually - each chunk commits its own transaction
@@ -324,6 +341,7 @@ async function processBatch(
 interface RunOptions {
   resetDb?: boolean;
   backfill?: boolean;
+  recheckZeros?: boolean;
   concurrentTasks?: number;
   rateLimitDelay?: number;
   chunkSize?: number;
@@ -333,6 +351,7 @@ async function run(options: RunOptions = {}): Promise<void> {
   const {
     resetDb: shouldResetDb = false,
     backfill: shouldBackfill = false,
+    recheckZeros = false,
     concurrentTasks = DEFAULT_CONCURRENT_TASKS,
     rateLimitDelay = DEFAULT_RATE_LIMIT_DELAY,
     chunkSize = DEFAULT_CHUNK_SIZE,
@@ -342,6 +361,7 @@ async function run(options: RunOptions = {}): Promise<void> {
   CONCURRENT_TASKS = concurrentTasks;
   RATE_LIMIT_DELAY = rateLimitDelay;
   CHUNK_SIZE = chunkSize;
+  RECHECK_ALL_ZEROS = recheckZeros;
   // Reference-package lookups share the same throttle as package requests.
   unpublishedDays = new UnpublishedDays(npmClient, RATE_LIMIT_DELAY);
 
@@ -354,11 +374,11 @@ async function run(options: RunOptions = {}): Promise<void> {
 
     await db.withTransaction(async (dbClient: PoolClient) => {
       // In reset mode, get all packages (including inactive)
-      // In backfill mode, get all active packages (ignores last_fetched_date to find gaps)
+      // In backfill or recheck-zeros mode, get all active packages (ignores last_fetched_date)
       // Otherwise, get packages with missing dates (stale last_fetched_date)
       if (shouldResetDb) {
         packages = await getAllPackages(dbClient);
-      } else if (shouldBackfill) {
+      } else if (shouldBackfill || recheckZeros) {
         packages = await getAllActivePackages(dbClient);
       } else {
         packages = await getPackagesWithMissingDates(dbClient);
@@ -462,6 +482,7 @@ async function run(options: RunOptions = {}): Promise<void> {
 type FetchDownloadsOptions = {
   resetDb?: boolean;
   backfill?: boolean;
+  recheckZeros?: boolean;
   concurrentTasks?: number;
   rateLimitDelay?: number;
   chunkSize?: number;

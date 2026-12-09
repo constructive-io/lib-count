@@ -13,6 +13,7 @@ interface CommandOptions {
   rateLimitDelay?: number;
   chunkSize?: number;
   backfill?: boolean;
+  recheckZeros?: boolean;
   dryRun?: boolean;
 }
 
@@ -30,6 +31,8 @@ function parseCommandOptions(args: string[]): CommandOptions {
       options.chunkSize = parseInt(args[++i], 10);
     } else if (arg === '--backfill' || arg === '-b') {
       options.backfill = true;
+    } else if (arg === '--recheck-zeros') {
+      options.recheckZeros = true;
     } else if (arg === '--dry-run') {
       options.dryRun = true;
     }
@@ -115,6 +118,7 @@ if (require.main === module) {
     console.error("  --delay, -d <ms>         Delay between requests in milliseconds (default: 200)");
     console.error("  --chunk-size, -s <days>  Number of days per chunk (default: 30)");
     console.error("  --backfill, -b           Force scan ALL active packages for gaps (ignores last_fetched_date)");
+    console.error("  --recheck-zeros          Ask npm again for every stored 0, whatever its age (use with --backfill)");
     console.error("\nExample:");
     console.error("  npm run npm:fetch:downloads -- --concurrent 20 --delay 500");
     console.error("  npm run npm:fetch:downloads -- --backfill  # Fill in missing historical data");
