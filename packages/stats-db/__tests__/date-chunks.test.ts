@@ -66,4 +66,22 @@ describe('fetch-downloads date chunks', () => {
       '2026-08-30..2026-09-28',
     ]);
   });
+
+  it('asks again for a stored zero, with the days after it, in one request', () => {
+    const existing = new Set(daysBetween('2026-01-01', '2026-09-28'));
+    // Three stored zeros in May, two of them inside the first one's 30 days.
+    const recheck = new Set(['2026-05-08', '2026-05-13', '2026-06-03', '2026-06-20']);
+    expect(
+      fmt(getMissingDateChunks(day('2026-01-01'), new Date(), existing, 30, new Set(), recheck))
+    ).toEqual(['2026-05-08..2026-06-06', '2026-06-20..2026-07-19', '2026-08-30..2026-09-28']);
+  });
+
+  it('a recheck window never runs past yesterday', () => {
+    const existing = new Set(daysBetween('2026-01-01', '2026-09-28'));
+    expect(
+      fmt(
+        getMissingDateChunks(day('2026-01-01'), new Date(), existing, 30, new Set(), new Set(['2026-08-20']))
+      )
+    ).toEqual(['2026-08-20..2026-09-18', '2026-09-19..2026-09-28']);
+  });
 });

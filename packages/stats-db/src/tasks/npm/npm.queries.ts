@@ -336,6 +336,50 @@ export async function deleteUnpublishedZeroRows(
   return result.rowCount ?? 0;
 }
 
+/**
+ * Stored zeros worth asking npm about again (see RECHECK_ZERO_DAYS in
+ * date-chunks.ts), as 'YYYY-MM-DD' strings.
+ *
+ * `sinceDays` set: zeros in the last `sinceDays` days that are out of line, i.e.
+ * the package's median over the week either side is at least `minMedian` a day.
+ * A package that is usually at 0 is left alone.
+ * `sinceDays` null: every stored zero, whatever its age or surroundings.
+ */
+export async function getZeroDatesToRecheck(
+  client: PoolClient,
+  packageName: string,
+  sinceDays: number | null,
+  minMedian = 10
+): Promise<Set<string>> {
+  const result =
+    sinceDays === null
+      ? await client.query(
+          `SELECT to_char(date, 'YYYY-MM-DD') AS date
+           FROM npm_count.daily_downloads
+           WHERE package_name = $1 AND download_count = 0`,
+          [packageName]
+        )
+      : await client.query(
+          `SELECT to_char(a.date, 'YYYY-MM-DD') AS date
+           FROM npm_count.daily_downloads a
+           CROSS JOIN LATERAL (
+             SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY b.download_count) AS median,
+                    COUNT(*) AS days
+             FROM npm_count.daily_downloads b
+             WHERE b.package_name = a.package_name
+               AND b.date BETWEEN a.date - 7 AND a.date + 7
+               AND b.date <> a.date
+           ) around
+           WHERE a.package_name = $1
+             AND a.download_count = 0
+             AND a.date >= CURRENT_DATE - $2::int
+             AND around.days >= 6
+             AND around.median >= $3`,
+          [packageName, sinceDays, minMedian]
+        );
+  return new Set(result.rows.map((row) => row.date));
+}
+
 export async function getPackagesWithMissingDates(
   client: PoolClient
 ): Promise<Array<{ packageName: string; creationDate: Date; lastFetchedDate: Date | null }>> {
