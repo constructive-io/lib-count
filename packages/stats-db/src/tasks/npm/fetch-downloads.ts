@@ -53,6 +53,19 @@ function is429Error(error: unknown): boolean {
   );
 }
 
+// npm's downloads API answers 404 for a package it has no download data for
+// yet, which is every package for the first day or two after it is published.
+// Asking again in the same run cannot help, and it is not a failure: the package
+// stays without rows and is fetched again on the next run.
+function is404Error(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "status" in error &&
+    (error as any).status === 404
+  );
+}
+
 interface PackageInfo {
   packageName: string;
   creationDate: Date;
@@ -281,6 +294,14 @@ async function processPackageDownloads(
           `[${current}/${total}] 🚨 RATE LIMIT (429) detected for ${packageName} - STOPPING ALL PROCESSING`
         );
         throw error;
+      }
+
+      if (is404Error(error)) {
+        console.log(
+          `[${current}/${total}] ⏳ ${packageName}: npm has no download data for this package yet (404); ` +
+            `nothing stored, will retry on the next run\n`
+        );
+        return;
       }
 
       if (attempt < MAX_RETRIES) {
