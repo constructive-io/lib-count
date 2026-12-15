@@ -30,7 +30,7 @@ These are set in `00-setup.sql` and used by every query.
 
 | Term | Meaning |
 |---|---|
-| Company | Every package except personal projects (the `math` category). |
+| Company | Every package except personal projects (the `math` and `personal` categories). |
 | Rollup | `cloud`, `chain` or `utils`. Mirrors `brandRollupFor()` in `packages/stats-db/src/config/categories.ts`. If that file changes, change `g_pkg` in `00-setup.sql`. |
 | Category | The `npm_count.category` a package belongs to. Each package has one. The `cloud` rollup contains a small category that is also named `cloud`, so results label both. |
 | Published day | A day with company downloads. Days npm published nothing are absent from the data. |

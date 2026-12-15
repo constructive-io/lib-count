@@ -31,7 +31,7 @@ create or replace temp view g_pkg as
 select p.package_name,
        c.name as category,
        case
-         when c.name in ('math') then 'personal'
+         when c.name in ('math','personal') then 'personal'
          when c.name in ('cosmology','cosmos-kit','cosmos-kit-wallets','create-cosmos-app','interchain-kit',
                          'interchain-kit-wallets','interchain-js','interchain-ui','chain-registry','telescope',
                          'cosmwasm','hyperwebjs','protobufs','starship','osmosis','juno','stride','stargaze',
