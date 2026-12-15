@@ -4,6 +4,7 @@ import { NPMRegistryClient } from "../../npm-client";
 import { insertPackage } from "./npm.queries";
 import { delay } from "../../utils";
 import { packages, blacklistConfig } from "../../config";
+import { renameLegacyCategories } from "./npm.categories";
 
 const npmClient = new NPMRegistryClient({
   restEndpoint: "https://registry.npmjs.org",
@@ -183,6 +184,7 @@ async function processWhitelistAndCategories(
   }
 
   // Ensure all categories exist (including "misc" for non-whitelisted packages)
+  await renameLegacyCategories(dbClient);
   const categories = new Set([...Object.keys(packages), "misc"]);
   const categoryMap = await ensureCategories(dbClient, Array.from(categories));
 

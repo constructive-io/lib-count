@@ -120,7 +120,12 @@ export async function getAllPackageStats(
            ELSE ROUND(week_raw * week_span::numeric / (week_span - week_out)) END AS weekly,
       CASE WHEN first_date IS NULL OR month_out = 0 OR month_span <= month_out THEN month_raw
            ELSE ROUND(month_raw * month_span::numeric / (month_span - month_out)) END AS monthly,
-      (SELECT COALESCE(SUM(download_count), 0) FROM npm_count.daily_downloads) AS lifetime_total
+      -- active packages only: a blacklisted package is in no category row, so
+      -- counting it here made Total larger than the rows under it
+      (SELECT COALESCE(SUM(a.download_count), 0)
+       FROM npm_count.daily_downloads a
+       JOIN npm_count.npm_package ap ON ap.package_name = a.package_name
+       WHERE ap.is_active = true) AS lifetime_total
     FROM counted
     `,
     [window.latestDate, window.weekStart, window.monthStart, window.outageDates]
