@@ -102,6 +102,9 @@ LATEST=$(sql "SELECT MAX(date) FROM (SELECT date FROM npm_count.daily_downloads 
 # A day no package has a positive count for is a day npm has not published (an
 # npm-side outage). The fetcher leaves those days without rows so they are retried
 # on every run; they are reported below as outages, not counted as gaps.
+# A package with no rows at all is one npm has no download data for yet (its
+# downloads API answers 404 for a day or two after a package is first published).
+# No backfill can fill it, so it is reported below (NO_DATA) and not counted as a gap.
 GAPS_SQL="
   WITH published AS (
     SELECT DISTINCT date FROM npm_count.daily_downloads WHERE download_count > 0
@@ -111,6 +114,7 @@ GAPS_SQL="
   CROSS JOIN LATERAL generate_series(GREATEST(p.creation_date, '2024-01-01'::date), '$LATEST'::date, interval '1 day') AS day
   JOIN published pub ON pub.date = day::date
   WHERE p.is_active
+    AND EXISTS (SELECT 1 FROM npm_count.daily_downloads h WHERE h.package_name = p.package_name)
     AND NOT EXISTS (
       SELECT 1 FROM npm_count.daily_downloads d
       WHERE d.package_name = p.package_name AND d.date = day::date
@@ -136,6 +140,15 @@ OUTAGES=$(sql "
 if [ -n "$OUTAGES" ]; then
   echo "npm has not published these days (0 for every package; retried on every run): $OUTAGES"
   echo "(npm-side outages; not stored as 0, the README excludes them from the monthly/weekly windows)"
+fi
+
+NO_DATA=$(sql "
+  SELECT string_agg(p.package_name || ' (' || p.creation_date || ')', ', ' ORDER BY p.package_name)
+  FROM npm_count.npm_package p
+  WHERE p.is_active
+    AND NOT EXISTS (SELECT 1 FROM npm_count.daily_downloads d WHERE d.package_name = p.package_name)")
+if [ -n "$NO_DATA" ]; then
+  echo "npm has no download data yet for (counted as 0, fetched again next run): $NO_DATA"
 fi
 
 MISC=$(cd "$DB_DIR" && pnpm -s npm:categories:list-misc 2>/dev/null | sed -n 's/^Found \([0-9]*\) uncategorized.*/\1/p')
@@ -171,6 +184,11 @@ if [ -n "$OUTAGES" ]; then
   PR_BODY="$PR_BODY
 
 npm outage days in the monthly window (zero for every package, excluded and scaled): $OUTAGES"
+fi
+if [ -n "$NO_DATA" ]; then
+  PR_BODY="$PR_BODY
+
+npm has no download data yet for these packages (name, first published); they count as 0 until it does: $NO_DATA"
 fi
 if [ "${MISC:-0}" -gt 0 ]; then
   PR_BODY="$PR_BODY
