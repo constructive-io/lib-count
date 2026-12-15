@@ -13,7 +13,7 @@
 --   * An "x" column is a multiple: 2.0 means doubled, 0.5 means halved. It is left empty when the base is too
 --     small to mean anything (each query says what its floor is).
 --   * scope 'all company' = cloud + chain + utils (personal projects are never included);
---     scope 'cloud only' = the Postgres/cloud product line (categories constructive, pgpm, cloud, kubernetesjs).
+--     scope 'cloud only' = the Postgres/cloud product line (categories constructive, kubernetesjs).
 --   * Downloads are not users, and packages are not independent: most packages here are dependencies of one
 --     another, so one install of a top-level package counts once for every package in its tree. Sections 4 and 5
 --     measure how much that matters. Never add packages up and call it "installs".
