@@ -41,10 +41,10 @@ A Postgres Package Manager for Modular Postgres
 
 | Category | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| **Total** | 412,850,535 | 87,106,954 | 21,391,324 |
-| Database | 300,785,941 | 79,165,006 | 20,063,373 |
-| Chain | 77,204,873 | 2,385,030 | 456,482 |
-| Utilities | 34,858,044 | 5,556,918 | 871,469 |
+| **Total** | 412,799,234 | 87,061,773 | 21,373,694 |
+| Database | 300,945,069 | 79,286,296 | 20,089,858 |
+| Chain | 77,206,109 | 2,385,333 | 456,524 |
+| Utilities | 34,648,056 | 5,390,144 | 827,312 |
 
 _Weekly and monthly are the last 7 and 30 days of npm data, through 2026-12-13._
 
@@ -120,7 +120,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 246,546,967 | 66,928,655 | 17,455,994 |
+| _Total_ | 246,594,094 | 66,971,069 | 17,467,161 |
 | [@pgsql/types](https://www.npmjs.com/package/@pgsql/types) | 66,989,177 | 23,974,074 | 6,685,021 |
 | [libpg-query](https://www.npmjs.com/package/libpg-query) | 58,015,220 | 20,260,385 | 5,837,767 |
 | [pgsql-deparser](https://www.npmjs.com/package/pgsql-deparser) | 27,861,559 | 4,958,466 | 1,229,628 |
@@ -231,6 +231,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@launchql/db-migrate](https://www.npmjs.com/package/@launchql/db-migrate) | 25,899 | 924 | 559 |
 | [@pgpm/errors](https://www.npmjs.com/package/@pgpm/errors) | 25,086 | 10,927 | 960 |
 | [@agentic-kit/agent-conversation](https://www.npmjs.com/package/@agentic-kit/agent-conversation) | 24,523 | 16,927 | 684 |
+| [@agentic-kit/permissions](https://www.npmjs.com/package/@agentic-kit/permissions) | 24,425 | 19,712 | 1,376 |
 | [@launchql/db-templates](https://www.npmjs.com/package/@launchql/db-templates) | 23,560 | 886 | 485 |
 | [@launchql/content-type-stream](https://www.npmjs.com/package/@launchql/content-type-stream) | 23,152 | 601 | 222 |
 | [@launchql/upload-names](https://www.npmjs.com/package/@launchql/upload-names) | 22,005 | 434 | 200 |
@@ -274,6 +275,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@launchql/protobufjs-cli](https://www.npmjs.com/package/@launchql/protobufjs-cli) | 8,446 | 810 | 196 |
 | [@constructive-db/machine-runner](https://www.npmjs.com/package/@constructive-db/machine-runner) | 8,416 | 5,902 | 267 |
 | [@launchql/s3-utils](https://www.npmjs.com/package/@launchql/s3-utils) | 8,324 | 327 | 177 |
+| [@agentic-kit/session](https://www.npmjs.com/package/@agentic-kit/session) | 8,296 | 8,296 | 4,251 |
 | [@constructive-db/agent-cli](https://www.npmjs.com/package/@constructive-db/agent-cli) | 7,880 | 5,826 | 219 |
 | [@agentic-kit/react](https://www.npmjs.com/package/@agentic-kit/react) | 7,873 | 1,207 | 129 |
 | [@launchql/ext-utils](https://www.npmjs.com/package/@launchql/ext-utils) | 7,766 | 266 | 155 |
@@ -286,8 +288,11 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@launchql/migrate](https://www.npmjs.com/package/@launchql/migrate) | 5,024 | 481 | 203 |
 | [@constructive-io/schema-builder](https://www.npmjs.com/package/@constructive-io/schema-builder) | 4,942 | 1,993 | 149 |
 | [@launchql/query](https://www.npmjs.com/package/@launchql/query) | 4,791 | 367 | 228 |
+| [@constructive-io/protobufjs](https://www.npmjs.com/package/@constructive-io/protobufjs) | 4,668 | 4,668 | 649 |
 | [@launchql/graphile-query](https://www.npmjs.com/package/@launchql/graphile-query) | 4,608 | 291 | 164 |
+| [@agentic-kit/mcp](https://www.npmjs.com/package/@agentic-kit/mcp) | 4,541 | 4,541 | 2,402 |
 | [@constructive-db/infra-platform](https://www.npmjs.com/package/@constructive-db/infra-platform) | 4,493 | 204 | 62 |
+| [@agentic-kit/command](https://www.npmjs.com/package/@agentic-kit/command) | 4,471 | 4,471 | 2,344 |
 | [@constructive-db/compute](https://www.npmjs.com/package/@constructive-db/compute) | 4,361 | 235 | 78 |
 | [skitch-prompt](https://www.npmjs.com/package/skitch-prompt) | 4,361 | 164 | 99 |
 | [skitch-env](https://www.npmjs.com/package/skitch-env) | 4,330 | 160 | 90 |
@@ -360,13 +365,13 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@launchql/openfaas-job-req](https://www.npmjs.com/package/@launchql/openfaas-job-req) | 1,085 | 42 | 22 |
 | [@pgsql/protobufjs-cli](https://www.npmjs.com/package/@pgsql/protobufjs-cli) | 1,058 | 80 | 44 |
 | [skitch-ext-jobs](https://www.npmjs.com/package/skitch-ext-jobs) | 1,057 | 39 | 22 |
-| *50 packages hidden (< 1,000 downloads)* | | | |
+| *51 packages hidden (< 1,000 downloads)* | | | |
 
 ### utils
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 34,566,470 | 5,333,075 | 822,163 |
+| _Total_ | 34,648,056 | 5,390,144 | 827,312 |
 | [nested-obj](https://www.npmjs.com/package/nested-obj) | 10,970,541 | 2,095,937 | 345,918 |
 | [strfy-js](https://www.npmjs.com/package/strfy-js) | 10,125,471 | 2,019,902 | 336,579 |
 | [inquirerer](https://www.npmjs.com/package/inquirerer) | 2,459,714 | 135,871 | 17,956 |
@@ -401,26 +406,63 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [uuid-stream](https://www.npmjs.com/package/uuid-stream) | 12,972 | 1,368 | 280 |
 | [@constructive-io/pnpm-policy-graphile](https://www.npmjs.com/package/@constructive-io/pnpm-policy-graphile) | 12,450 | 8,885 | 379 |
 | [schema-sdk](https://www.npmjs.com/package/schema-sdk) | 9,051 | 892 | 120 |
+| [storybook-addon-chakra-theme](https://www.npmjs.com/package/storybook-addon-chakra-theme) | 7,025 | 74 | 42 |
 | [@yamlize/cli](https://www.npmjs.com/package/@yamlize/cli) | 6,021 | 1,769 | 361 |
 | [jsonldjs](https://www.npmjs.com/package/jsonldjs) | 4,843 | 1,290 | 125 |
 | [@schema-typescript/cli](https://www.npmjs.com/package/@schema-typescript/cli) | 4,254 | 855 | 267 |
+| [@wavegrid/layout](https://www.npmjs.com/package/@wavegrid/layout) | 3,450 | 1,680 | 219 |
+| [@wavegrid/cli](https://www.npmjs.com/package/@wavegrid/cli) | 3,329 | 1,359 | 156 |
+| [@wavegrid/server](https://www.npmjs.com/package/@wavegrid/server) | 3,021 | 1,505 | 161 |
+| [@wavegrid/animations](https://www.npmjs.com/package/@wavegrid/animations) | 3,001 | 1,405 | 197 |
+| [@wavegrid/receiver](https://www.npmjs.com/package/@wavegrid/receiver) | 2,873 | 1,415 | 151 |
+| [@wavegrid/settings](https://www.npmjs.com/package/@wavegrid/settings) | 2,838 | 1,484 | 159 |
 | [backoff-script](https://www.npmjs.com/package/backoff-script) | 2,608 | 87 | 48 |
 | [niftymagick](https://www.npmjs.com/package/niftymagick) | 2,548 | 170 | 93 |
+| [@wavegrid/osc](https://www.npmjs.com/package/@wavegrid/osc) | 2,207 | 1,030 | 106 |
+| [latex-kit](https://www.npmjs.com/package/latex-kit) | 2,178 | 2,178 | 85 |
+| [@latex-kit/template](https://www.npmjs.com/package/@latex-kit/template) | 2,162 | 2,162 | 93 |
+| [@wavegrid/ui](https://www.npmjs.com/package/@wavegrid/ui) | 2,119 | 1,446 | 166 |
+| [gen-llm-md](https://www.npmjs.com/package/gen-llm-md) | 2,023 | 2,023 | 57 |
 | [json-stringify-simple](https://www.npmjs.com/package/json-stringify-simple) | 1,997 | 40 | 25 |
+| [@wavegrid/doctor](https://www.npmjs.com/package/@wavegrid/doctor) | 1,772 | 1,312 | 146 |
+| [@latex-kit/render](https://www.npmjs.com/package/@latex-kit/render) | 1,758 | 1,758 | 46 |
+| [@latex-kit/components](https://www.npmjs.com/package/@latex-kit/components) | 1,709 | 1,709 | 88 |
 | [airpage-cli](https://www.npmjs.com/package/airpage-cli) | 1,662 | 52 | 28 |
+| [@wavegrid/extensions](https://www.npmjs.com/package/@wavegrid/extensions) | 1,630 | 1,630 | 180 |
+| [@wavegrid/fixture-bindings](https://www.npmjs.com/package/@wavegrid/fixture-bindings) | 1,601 | 1,601 | 172 |
+| [@wavegrid/aircraft-lockout](https://www.npmjs.com/package/@wavegrid/aircraft-lockout) | 1,591 | 1,591 | 163 |
+| [@wavegrid/aircraft-notifications](https://www.npmjs.com/package/@wavegrid/aircraft-notifications) | 1,589 | 1,589 | 174 |
+| [@latex-kit/escape](https://www.npmjs.com/package/@latex-kit/escape) | 1,580 | 1,580 | 65 |
 | [airpage](https://www.npmjs.com/package/airpage) | 1,562 | 51 | 25 |
 | [toml-ast](https://www.npmjs.com/package/toml-ast) | 1,561 | 942 | 182 |
+| [@pyramation/storybook-addon-chakra-theme](https://www.npmjs.com/package/@pyramation/storybook-addon-chakra-theme) | 1,541 | 96 | 57 |
 | [ws-changed](https://www.npmjs.com/package/ws-changed) | 1,486 | 1,062 | 281 |
+| [@latex-kit/schema](https://www.npmjs.com/package/@latex-kit/schema) | 1,451 | 1,451 | 45 |
+| [@wavegrid/stations](https://www.npmjs.com/package/@wavegrid/stations) | 1,430 | 1,430 | 173 |
+| [decryption](https://www.npmjs.com/package/decryption) | 1,411 | 1,411 | 76 |
+| [@wavegrid/pool](https://www.npmjs.com/package/@wavegrid/pool) | 1,378 | 1,142 | 117 |
+| [@decryption/webauthn](https://www.npmjs.com/package/@decryption/webauthn) | 1,307 | 1,307 | 51 |
+| [@decryption/accounts](https://www.npmjs.com/package/@decryption/accounts) | 1,294 | 1,294 | 62 |
+| [@wavegrid/debug](https://www.npmjs.com/package/@wavegrid/debug) | 1,289 | 684 | 97 |
+| [@wavegrid/discovery](https://www.npmjs.com/package/@wavegrid/discovery) | 1,160 | 849 | 90 |
+| [@wavegrid/blocks-scene](https://www.npmjs.com/package/@wavegrid/blocks-scene) | 1,131 | 1,131 | 132 |
+| [@wavegrid/scene](https://www.npmjs.com/package/@wavegrid/scene) | 1,129 | 1,129 | 137 |
 | [babel-slim](https://www.npmjs.com/package/babel-slim) | 1,128 | 45 | 21 |
+| [@wavegrid/shelly](https://www.npmjs.com/package/@wavegrid/shelly) | 1,091 | 1,091 | 113 |
 | [airdb](https://www.npmjs.com/package/airdb) | 1,041 | 25 | 11 |
+| [@wavegrid/vim3d](https://www.npmjs.com/package/@wavegrid/vim3d) | 1,035 | 1,035 | 144 |
 | [babel-plugin-icon-property-package-name](https://www.npmjs.com/package/babel-plugin-icon-property-package-name) | 1,032 | 26 | 12 |
-| *11 packages hidden (< 1,000 downloads)* | | | |
+| [@wavegrid/canvas](https://www.npmjs.com/package/@wavegrid/canvas) | 1,028 | 66 | 31 |
+| [@latex-kit/sign-web](https://www.npmjs.com/package/@latex-kit/sign-web) | 1,023 | 1,023 | 47 |
+| [@wavegrid/tablet-controller](https://www.npmjs.com/package/@wavegrid/tablet-controller) | 1,022 | 1,022 | 86 |
+| [@latex-kit/sign](https://www.npmjs.com/package/@latex-kit/sign) | 1,001 | 1,001 | 24 |
+| *27 packages hidden (< 1,000 downloads)* | | | |
 
 ### cloud
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 2,268,238 | 595,099 | 133,037 |
+| _Total_ | 2,274,668 | 601,529 | 136,551 |
 | [graphile-pg-aggregates](https://www.npmjs.com/package/graphile-pg-aggregates) | 400,441 | 94,054 | 15,716 |
 | [graphile-bulk-mutations](https://www.npmjs.com/package/graphile-bulk-mutations) | 400,069 | 98,171 | 19,384 |
 | [graphile-realtime-subscriptions](https://www.npmjs.com/package/graphile-realtime-subscriptions) | 352,963 | 82,304 | 12,491 |
@@ -445,6 +487,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@pgpm/partman](https://www.npmjs.com/package/@pgpm/partman) | 6,376 | 1,096 | 131 |
 | [@fbp/examples](https://www.npmjs.com/package/@fbp/examples) | 6,299 | 5,899 | 3,354 |
 | [@interweb/casing](https://www.npmjs.com/package/@interweb/casing) | 6,267 | 156 | 69 |
+| [@fbp/tree](https://www.npmjs.com/package/@fbp/tree) | 5,004 | 5,004 | 3,312 |
 | [@fbp/core](https://www.npmjs.com/package/@fbp/core) | 4,551 | 4,083 | 3,038 |
 | [@fbp/nodes](https://www.npmjs.com/package/@fbp/nodes) | 4,546 | 4,133 | 3,055 |
 | [@fbp/flow](https://www.npmjs.com/package/@fbp/flow) | 4,503 | 4,088 | 3,053 |
@@ -466,7 +509,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@interweb/find-pkg](https://www.npmjs.com/package/@interweb/find-pkg) | 1,989 | 128 | 70 |
 | [@san-francisco/sf-docs-embeddings](https://www.npmjs.com/package/@san-francisco/sf-docs-embeddings) | 1,133 | 135 | 65 |
 | [@sf-bot/rag-core](https://www.npmjs.com/package/@sf-bot/rag-core) | 1,128 | 133 | 71 |
-| *26 packages hidden (< 1,000 downloads)* | | | |
+| *28 packages hidden (< 1,000 downloads)* | | | |
 
 ### kubernetesjs
 
@@ -485,7 +528,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 51,823,352 | 11,599,800 | 2,471,979 |
+| _Total_ | 51,928,923 | 11,672,246 | 2,483,783 |
 | [@pgsql/quotes](https://www.npmjs.com/package/@pgsql/quotes) | 16,585,349 | 4,366,434 | 1,085,456 |
 | [plpgsql-deparser](https://www.npmjs.com/package/plpgsql-deparser) | 9,033,718 | 2,142,708 | 468,311 |
 | [plpgsql-parser](https://www.npmjs.com/package/plpgsql-parser) | 8,975,946 | 2,112,644 | 458,553 |
@@ -538,6 +581,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@pgpm/metaschema-modules](https://www.npmjs.com/package/@pgpm/metaschema-modules) | 101,873 | 5,188 | 639 |
 | [@inquirerer/test](https://www.npmjs.com/package/@inquirerer/test) | 99,174 | 6,329 | 411 |
 | [simple-smtp-server](https://www.npmjs.com/package/simple-smtp-server) | 89,026 | 22,144 | 3,745 |
+| [graphile-function-source](https://www.npmjs.com/package/graphile-function-source) | 86,460 | 56,063 | 7,134 |
 | [@pgpm/services](https://www.npmjs.com/package/@pgpm/services) | 84,607 | 637 | 195 |
 | [node-type-registry](https://www.npmjs.com/package/node-type-registry) | 77,232 | 25,946 | 3,360 |
 | [@constructive-io/react](https://www.npmjs.com/package/@constructive-io/react) | 75,715 | 12,803 | 2,088 |
@@ -586,6 +630,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@pgpm/jobs](https://www.npmjs.com/package/@pgpm/jobs) | 10,658 | 574 | 242 |
 | [@pgpm/encrypted-secrets](https://www.npmjs.com/package/@pgpm/encrypted-secrets) | 10,055 | 445 | 164 |
 | [@constructive-io/job-worker](https://www.npmjs.com/package/@constructive-io/job-worker) | 9,969 | 594 | 284 |
+| [@constructive-io/captcha](https://www.npmjs.com/package/@constructive-io/captcha) | 9,126 | 9,126 | 3,523 |
 | [pgsql-types](https://www.npmjs.com/package/pgsql-types) | 9,039 | 2,713 | 517 |
 | [@constructive-io/client](https://www.npmjs.com/package/@constructive-io/client) | 8,701 | 1,107 | 177 |
 | [@constructive-io/orm](https://www.npmjs.com/package/@constructive-io/orm) | 8,544 | 1,286 | 361 |
@@ -609,9 +654,12 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [rego-deparser](https://www.npmjs.com/package/rego-deparser) | 3,558 | 545 | 44 |
 | [@pgpm/meta-db-modules](https://www.npmjs.com/package/@pgpm/meta-db-modules) | 3,537 | 110 | 65 |
 | [@pyramation/graphql-ast](https://www.npmjs.com/package/@pyramation/graphql-ast) | 3,455 | 90 | 47 |
+| [@constructive-io/static-site-deploy](https://www.npmjs.com/package/@constructive-io/static-site-deploy) | 3,413 | 3,413 | 340 |
 | [@pyramation/stream-to-s3](https://www.npmjs.com/package/@pyramation/stream-to-s3) | 3,392 | 166 | 81 |
 | [webql-db](https://www.npmjs.com/package/webql-db) | 3,279 | 149 | 82 |
 | [@constructive-io/command-palette](https://www.npmjs.com/package/@constructive-io/command-palette) | 3,162 | 842 | 163 |
+| [@pgpm/db-utils](https://www.npmjs.com/package/@pgpm/db-utils) | 2,550 | 1,355 | 89 |
+| [@pgpm/infra-utils](https://www.npmjs.com/package/@pgpm/infra-utils) | 2,483 | 1,312 | 98 |
 | [graphile-pgvector-plugin](https://www.npmjs.com/package/graphile-pgvector-plugin) | 2,284 | 120 | 85 |
 | [standalone-module](https://www.npmjs.com/package/standalone-module) | 2,104 | 79 | 40 |
 | [@pyramation/rpc-server](https://www.npmjs.com/package/@pyramation/rpc-server) | 2,076 | 114 | 76 |
@@ -638,7 +686,7 @@ Common issues and solutions for pgpm, PostgreSQL, and testing.
 | [@pyramation/s3-utils](https://www.npmjs.com/package/@pyramation/s3-utils) | 1,254 | 62 | 29 |
 | [@pyramation/dotenv](https://www.npmjs.com/package/@pyramation/dotenv) | 1,110 | 100 | 30 |
 | [@safegres/test](https://www.npmjs.com/package/@safegres/test) | 1,079 | 128 | 55 |
-| *59 packages hidden (< 1,000 downloads)* | | | |
+| *62 packages hidden (< 1,000 downloads)* | | | |
 
 
 ---
@@ -953,7 +1001,7 @@ A unified toolkit for building applications and smart contracts in the Interchai
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 584,368 | 40,224 | 6,884 |
+| _Total_ | 585,156 | 40,500 | 6,916 |
 | [@interchain-kit/keplr-extension](https://www.npmjs.com/package/@interchain-kit/keplr-extension) | 104,830 | 7,016 | 1,066 |
 | [@interchain-kit/leap-extension](https://www.npmjs.com/package/@interchain-kit/leap-extension) | 86,021 | 5,369 | 907 |
 | [@interchain-kit/okx-extension](https://www.npmjs.com/package/@interchain-kit/okx-extension) | 67,456 | 1,692 | 198 |
@@ -981,6 +1029,7 @@ A unified toolkit for building applications and smart contracts in the Interchai
 | [@interchain-kit/backpack-extension](https://www.npmjs.com/package/@interchain-kit/backpack-extension) | 2,790 | 374 | 59 |
 | [@interchain-kit/vultisig-extension](https://www.npmjs.com/package/@interchain-kit/vultisig-extension) | 2,501 | 343 | 39 |
 | [@interchain-kit/solflare-extension](https://www.npmjs.com/package/@interchain-kit/solflare-extension) | 2,496 | 358 | 49 |
+| *1 package hidden (< 1,000 downloads)* | | | |
 
 ### interchain-ui
 
@@ -1109,11 +1158,12 @@ A unified toolkit for building applications and smart contracts in the Interchai
 
 | Name | Total | Monthly | Weekly |
 | ------- | ------ | ------- | ----- |
-| _Total_ | 37,716 | 1,315 | 638 |
+| _Total_ | 38,164 | 1,342 | 648 |
 | [stargazejs](https://www.npmjs.com/package/stargazejs) | 24,100 | 440 | 234 |
 | [@stargaze-zone/contracts](https://www.npmjs.com/package/@stargaze-zone/contracts) | 5,487 | 388 | 185 |
 | [@stargaze-zone/chain](https://www.npmjs.com/package/@stargaze-zone/chain) | 5,079 | 271 | 154 |
 | [stargaze-query](https://www.npmjs.com/package/stargaze-query) | 3,050 | 216 | 65 |
+| *1 package hidden (< 1,000 downloads)* | | | |
 
 ### dydx
 
@@ -1167,4 +1217,4 @@ AS DESCRIBED IN THE LICENSES, THE SOFTWARE IS PROVIDED "AS IS", AT YOUR OWN RISK
 No developer or entity involved in creating this software will be liable for any claims or damages whatsoever associated with your use, inability to use, or your interaction with other users of the code, including any direct, indirect, incidental, special, exemplary, punitive or consequential damages, or loss of profits, cryptocurrencies, tokens, or anything else of value.
 
 
-<!-- README.md automatically generated on 2026-12-15T01:25:42.063Z from lib-count repository with latest download stats -->
+<!-- README.md automatically generated on 2026-12-15T04:23:11.738Z from lib-count repository with latest download stats -->

@@ -1,6 +1,6 @@
 import { Database } from "@cosmology/db-client";
 import { PoolClient } from "pg";
-import { packages, brandRollupFor } from "../../config";
+import { packages, brandRollupFor, renamedCategories } from "../../config";
 import * as fs from "fs";
 import * as path from "path";
 import {
@@ -322,6 +322,15 @@ async function generateBadges(
     writeBadgeFile(productOutputDir, "weekly-num.json", productWeeklyNum);
   }
 
+  // Categories that were renamed keep their old badge folder too, so badge URLs
+  // published under the old name (old READMEs on npm) keep working.
+  for (const [oldName, newName] of Object.entries(renamedCategories)) {
+    const current = path.join(productsOutputDir, newName);
+    if (fs.existsSync(current)) {
+      fs.cpSync(current, path.join(productsOutputDir, oldName), { recursive: true });
+    }
+  }
+
   console.log(
     "All badges generated successfully for hyperweb-contributions repository"
   );
@@ -531,12 +540,7 @@ async function generateAndWriteBadges(): Promise<void> {
         target.weekly += stats.weekly;
 
         console.log(`After adding ${category} - Target category now:`, {
-          category:
-            category === "launchql"
-              ? "cloud"
-              : category === "utils"
-                ? "utils"
-                : "chain",
+          category: rollup,
           total: target.total,
           monthly: target.monthly,
           weekly: target.weekly,

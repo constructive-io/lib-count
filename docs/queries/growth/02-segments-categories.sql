@@ -8,7 +8,7 @@
 --   rollup     brand rollup from 00-setup.sql: cloud | chain | utils (personal is already excluded).
 --   category   the npm_count.category a package belongs to. NAMING TRAP: the rollup 'cloud' contains a small
 --              category that is also called 'cloud'. Results always carry both columns; never mix them up.
---              The category 'launchql' is the one the README displays as "Constructive".
+--              The category 'constructive' was named 'launchql' until 2026-12-14.
 --   days       days npm published data in the period (rule 2 in 00-setup.sql). Shown next to every total.
 --   per_day    downloads / days. The only number that is comparable between periods.
 --   status     'partial' = the period is not a full calendar period (it contains :as_of, or it is the first

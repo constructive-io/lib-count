@@ -1,6 +1,41 @@
 import { Database } from "@cosmology/db-client";
 import { PoolClient } from "pg";
-import { packages, blacklistConfig } from "../../config";
+import { packages, blacklistConfig, renamedCategories } from "../../config";
+
+/**
+ * Rename category rows whose key changed in the config (see renamedCategories),
+ * so the packages move with the name and no empty category is left behind. If
+ * both names already exist, the old row and its links are dropped: the links
+ * are rebuilt from the config under the new name.
+ */
+export async function renameLegacyCategories(dbClient: PoolClient): Promise<void> {
+  for (const [oldName, newName] of Object.entries(renamedCategories)) {
+    const renamed = await dbClient.query(
+      `
+      UPDATE npm_count.category SET name = $2, updated_at = now()
+      WHERE name = $1
+        AND NOT EXISTS (SELECT 1 FROM npm_count.category WHERE name = $2)
+      `,
+      [oldName, newName]
+    );
+    if (renamed.rowCount) {
+      console.log(`Renamed category "${oldName}" to "${newName}"`);
+      continue;
+    }
+    await dbClient.query(
+      `DELETE FROM npm_count.package_category
+       WHERE category_id IN (SELECT id FROM npm_count.category WHERE name = $1)`,
+      [oldName]
+    );
+    const dropped = await dbClient.query(
+      `DELETE FROM npm_count.category WHERE name = $1`,
+      [oldName]
+    );
+    if (dropped.rowCount) {
+      console.log(`Removed leftover category "${oldName}" (now "${newName}")`);
+    }
+  }
+}
 
 /**
  * List all packages that are currently in the "misc" category (uncategorized)
@@ -103,6 +138,8 @@ export async function syncCategories(): Promise<void> {
       console.log("\n========================================");
       console.log("  SYNCING CATEGORIES FROM CONFIG");
       console.log("========================================\n");
+
+      await renameLegacyCategories(dbClient);
 
       // Step 1: Ensure all categories from config exist in DB
       const categoryNames = [...new Set([...Object.keys(packages), "misc"])];

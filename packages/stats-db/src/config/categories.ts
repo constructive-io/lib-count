@@ -8,6 +8,7 @@ export const readmeHiddenCategories: string[] = [
   "misc",
   "quicksilver",
   "math",
+  "personal",
   "boilerplates",
 ];
 
@@ -21,9 +22,17 @@ export const readmeHiddenCategories: string[] = [
 // anchor, so remapping a category that nothing was wrong with would silently
 // break existing deep links to it.
 export const readmeCategoryDisplayNames: Record<string, string> = {
-  // The @launchql/*, skitch-* and @pgsql/* packages in here are all Constructive.
-  // "launchql" is the old brand name, kept as the key only for continuity.
-  launchql: "Constructive",
+  constructive: "Constructive",
+};
+
+// Categories that were renamed. The database row is renamed in place on the next
+// fetch:packages or categories:sync, and the per-category badges are also written
+// under the old name, so badge URLs already published keep working.
+//
+// "launchql" was the old brand name for what is now Constructive (the
+// @launchql/*, skitch-* and @pgsql/* packages).
+export const renamedCategories: Record<string, string> = {
+  launchql: "constructive",
 };
 
 export function readmeCategoryDisplayName(categoryName: string): string {
@@ -58,7 +67,7 @@ export type BrandRollup = "cloud" | "chain" | "utils" | "personal";
  * every company total — they are not Constructive, Chain or shared tooling, and
  * counting them overstates the company's numbers.
  */
-export const personalCategories: string[] = ["math"];
+export const personalCategories: string[] = ["math", "personal"];
 
 /** Cosmos / interchain / Hyperweb tooling. */
 export const chainCategories: string[] = [
@@ -104,7 +113,7 @@ export function brandRollupFor(categoryName: string): BrandRollup {
 // Categories listed here appear first in this order
 // Any categories not listed will appear after in their natural order
 export const readmeCategoryOrder: string[] = [
-  "launchql",
+  "constructive",
   "protobufs",
   "chain-registry",
   "cosmos-kit",
@@ -176,6 +185,19 @@ export const blacklistConfig: BlacklistConfig = {
     "octant",
     "omnisign",
 
+    // test publishes and abandoned experiments
+    "@grateful-hug/react",
+    "@pagebond/my-first",
+    "@pagebond/my-second",
+    "@pagebond/my-third",
+    "@pyramation/a-test-cosmwasm-module",
+    "@pyramation/junesmodule",
+    "@pyramation/react-chords",
+    "@pyramation/some-lerna-module",
+    "@pyramation/test-publish-2fa",
+    "@pyramation/testingnpmmodule",
+    "sigma-streamer-pulse",
+
   ],
 };
 
@@ -183,6 +205,19 @@ export const blacklistConfig: BlacklistConfig = {
 export const packages: Packages = {
   misc: [
 
+  ],
+  // Personal projects that are not math; excluded from company totals like `math`.
+  personal: [
+    "@vim3d/blender",
+    "@vim3d/cli",
+    "@vim3d/core",
+    "@vim3d/geojson",
+    "@vim3d/parser",
+    "@vim3d/react",
+    "@vim3d/threejs",
+    "@vim3d/tiles",
+    "vim3d",
+    "vim3d.js",
   ],
   math: [
     "@latex2js/html5",
@@ -293,6 +328,7 @@ export const packages: Packages = {
 
   ],
   "interchain-kit-wallets": [
+    "@interchain-kit/eightsaf-extension",
     "@interchain-kit/backpack-extension",
     "@interchain-kit/compass-extension",
     "@interchain-kit/exodus-extension",
@@ -478,6 +514,14 @@ export const packages: Packages = {
     "@dydxprotocol/v4-client-js",
 ],
   pgpm: [
+    "@constructive-io/captcha",
+    "@constructive-io/static-site-deploy",
+    "@pgpm/db-utils",
+    "@pgpm/infra-utils",
+    "@pgpm/lf-postgres",
+    "@pgpm/pg18-shim",
+    "@pgpm/reserved-names",
+    "graphile-function-source",
     "@pgsql/quotes",
     "find-and-require-package-json",
     "@pgpmjs/core",
@@ -692,6 +736,7 @@ export const packages: Packages = {
 
   ],
   stargaze: [
+    "@pyramation/sg721-stargaze",
     "stargazejs",
     "@stargaze-zone/chain",
     "@stargaze-zone/contracts",
@@ -893,7 +938,14 @@ export const packages: Packages = {
     "@starship-ci/types",
 
   ],
-  launchql: [
+  constructive: [
+    "@agentic-kit/command",
+    "@agentic-kit/fast-app",
+    "@agentic-kit/mcp",
+    "@agentic-kit/permissions",
+    "@agentic-kit/session",
+    "@constructive-io/protobufjs",
+    "@constructive-io/protobufjs-cli",
     "@agentic-kit/agent-conversation",
     "@agentic-kit/db-tools",
     "@agentic-kit/dsh",
@@ -1241,6 +1293,59 @@ export const packages: Packages = {
 
   ],
   utils: [
+    "@conversation/cli",
+    "@conversation/spec",
+    "@decryption/accounts",
+    "@decryption/webauthn",
+    "@latex-kit/components",
+    "@latex-kit/escape",
+    "@latex-kit/render",
+    "@latex-kit/schema",
+    "@latex-kit/sign",
+    "@latex-kit/sign-web",
+    "@latex-kit/template",
+    "@pyramation/inquirerer",
+    "@pyramation/storybook-addon-chakra-theme",
+    "@wavegrid/aircraft-lockout",
+    "@wavegrid/aircraft-notifications",
+    "@wavegrid/aircraft-simulation",
+    "@wavegrid/animations",
+    "@wavegrid/blocks-scene",
+    "@wavegrid/canvas",
+    "@wavegrid/cli",
+    "@wavegrid/debug",
+    "@wavegrid/discovery",
+    "@wavegrid/doctor",
+    "@wavegrid/extensions",
+    "@wavegrid/fbp",
+    "@wavegrid/fixture-bindings",
+    "@wavegrid/jetstream",
+    "@wavegrid/jetstream-ui",
+    "@wavegrid/layout",
+    "@wavegrid/lockout-permits",
+    "@wavegrid/multiview",
+    "@wavegrid/osc",
+    "@wavegrid/pool",
+    "@wavegrid/receiver",
+    "@wavegrid/receiver-auth",
+    "@wavegrid/relay",
+    "@wavegrid/sandbox",
+    "@wavegrid/scene",
+    "@wavegrid/scene-viewer",
+    "@wavegrid/server",
+    "@wavegrid/settings",
+    "@wavegrid/shelly",
+    "@wavegrid/shelly-ui",
+    "@wavegrid/simulator",
+    "@wavegrid/stations",
+    "@wavegrid/tablet-controller",
+    "@wavegrid/ui",
+    "@wavegrid/vim3d",
+    "decryption",
+    "gen-llm-md",
+    "latex-kit",
+    "storybook-addon-chakra-theme",
+    "wavegrid",
     "git-changed",
     "ws-changed",
     "pnpm-policy",
@@ -1303,6 +1408,9 @@ export const packages: Packages = {
 
   ],
   cloud: [
+    "@fbp/state",
+    "@fbp/state-react",
+    "@fbp/tree",
     "@interweb/casing",
     "@interweb/fetch-api-client",
     "@interweb/http-errors",
